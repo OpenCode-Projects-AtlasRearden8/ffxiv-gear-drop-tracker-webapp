@@ -79,8 +79,6 @@ function renderProbabilities() {
     const rate = (drops / weeks.size).toFixed(3);
     return `<tr><td>${boss ? boss.name : bossId}</td><td>${slotLabels[slotId]}</td><td>${drops}</td><td>${weeks.size}</td><td>${rate}</td></tr>`;
   }).join('');
-
-  tableBody.innerHTML = tableBody.innerHTML || '<tr><td colspan="5" class="empty-state">Log drops first.</td></tr>';
 }
 
 function renderBIS() {
