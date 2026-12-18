@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FFXIV Gear Drop Tracker</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; max-width: 900px; margin: 0 auto; padding: 1rem; line-height: 1.5; }
+    header { margin-bottom: 1.5rem; }
+    h1 { font-size: 1.5rem; margin: 0 0 0.5rem; }
+    .subtitle { color: #666; font-size: 0.9rem; }
+    section { margin-bottom: 2rem; padding: 1rem; border: 1px solid #ddd; border-radius: 8px; background: #fafafa; }
+    h2 { font-size: 1.1rem; margin-top: 0; }
+    .form-row { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; margin-bottom: 0.5rem; }
+    label { font-weight: 500; min-width: 100px; }
+    select, input[type="number"] { padding: 0.4rem; border: 1px solid #ccc; border-radius: 4px; font-size: 0.9rem; }
+    select { min-width: 200px; }
+    button { padding: 0.5rem 1rem; border: none; border-radius: 4px; background: #2563eb; color: white; cursor: pointer; font-size: 0.9rem; }
+    button:hover { background: #1d4ed8; }
+    button.secondary { background: #6b7280; }
+    button.secondary:hover { background: #4b5563; }
+    .log-entry { display: flex; gap: 0.5rem; align-items: center; padding: 0.5rem; background: white; border: 1px solid #eee; border-radius: 4px; margin-bottom: 0.4rem; }
+    .log-entry span { flex: 1; }
+    .log-entry .slot { font-weight: 600; }
+    .log-entry .boss { color: #666; font-size: 0.85rem; }
+    .probability-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    .probability-table th, .probability-table td { padding: 0.4rem; text-align: left; border-bottom: 1px solid #eee; }
+    .probability-table th { background: #f0f0f0; }
+    .bis-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    .bis-table th, .bis-table td { padding: 0.3rem; text-align: left; border-bottom: 1px solid #eee; }
+    .bis-table th { background: #f0f0f0; }
+    .bis-table .missing { color: #dc2626; }
+    .bis-table .owned { color: #16a34a; }
+    .export-buttons { display: flex; gap: 0.5rem; }
+    footer { margin-top: 2rem; text-align: center; color: #666; font-size: 0.8rem; }
+    .empty-state { color: #999; font-style: italic; padding: 1rem; }
+    .week-selector { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>FFXIV Gear Drop Tracker</h1>
+    <p class="subtitle">Track loot drops, calculate probabilities, and find BiS gaps — offline, no login required.</p>
+  </header>
+
+  <section id="log-section">
+    <h2>Log a Drop</h2>
+    <div class="form-row">
+      <label>Week</label>
+      <select id="week-select">
+        <option value="1">Week 1</option>
+        <option value="2">Week 2</option>
+        <option value="3">Week 3</option>
+        <option value="4">Week 4</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <label>Boss</label>
+      <select id="boss-select"></select>
+    </div>
+    <div class="form-row">
+      <label>Slot</label>
+      <select id="slot-select"></select>
+    </div>
+    <div class="form-row">
+      <label>Job (optional)</label>
+      <select id="job-select"><option value="">All</option></select>
+    </div>
+    <div class="form-row">
+      <button id="log-btn">Log Drop</button>
+    </div>
+    <div id="log-list"></div>
+  </section>
+
+  <section id="prob-section">
+    <h2>Drop Probabilities</h2>
+    <p style="font-size:0.85rem;color:#666;">Empirical rates from your logged sessions.</p>
+    <table class="probability-table" id="prob-table">
+      <thead><tr><th>Boss</th><th>Slot</th><th>Drops</th><th>Weeks Cleared</th><th>Drop Rate</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section id="bis-section">
+    <h2>BiS Gaps</h2>
+    <p style="font-size:0.85rem;color:#666;">Best-in-Slot suggestions per slot (public data). Green = logged drop, Red = still needed.</p>
+    <table class="bis-table" id="bis-table">
+      <thead><tr><th>Slot</th><th>BiS Item</th><th>Source Boss</th><th>Status</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section id="export-section">
+    <h2>Export Session</h2>
+    <div class="export-buttons">
+      <button id="export-json">Export JSON</button>
+      <button id="export-csv" class="secondary">Export CSV</button>
+      <button id="clear-all" class="secondary" style="background:#dc2626;">Clear All Data</button>
+    </div>
+  </section>
+
+  <footer>
+    Fan tool by Asdale Dynamics, LLC. No game assets used. Public data only.
+  </footer>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "ffxiv-gear-drop-tracker",
+  "version": "1.0.0",
+  "description": "Static web app for FFXIV gear drop tracking: loot logging, drop probability calculations, BiS suggestions per slot, session export. Fan tool by Asdale Dynamics, LLC.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/**/*.test.js"
+  },
+  "keywords": ["ffxiv", "gear", "loot", "tracker", "static-web-app"],
+  "author": "Asdale Dynamics, LLC",
+  "license": "MIT"
+}

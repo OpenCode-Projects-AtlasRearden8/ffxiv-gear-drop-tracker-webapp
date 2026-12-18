@@ -1,0 +1,14 @@
+{
+  "head": { "item": "Crowned Slayer's Visor", "boss": "Fandaniel" },
+  "body": { "item": "Crowned Slayer's Hauberk", "boss": "Fandaniel" },
+  "hands": { "item": "Crowned Slayer's Gauntlets", "boss": "Fandaniel" },
+  "legs": { "item": "Crowned Slayer's Brais", "boss": "Fandaniel" },
+  "feet": { "item": "Crowned Slayer's Togs", "boss": "Fandaniel" },
+  "neck": { "item": "Crown of the Creator", "boss": "Fandaniel" },
+  "waist": { "item": "Creation's Cord", "boss": "Fandaniel" },
+  "ear1": { "item": "Eternal Rose Earring", "boss": "Fandaniel" },
+  "ear2": { "item": "Arcane Cyclone Earring", "boss": "Fandaniel" },
+  "ring1": { "item": "Echo Ring", "boss": "Fandaniel" },
+  "ring2": { "item": "Illusion Ring", "boss": "Fandaniel" },
+  "relic": { "item": "Crowned Slayer's Relic", "boss": "Fandaniel" }
+}
